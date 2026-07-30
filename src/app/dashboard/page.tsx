@@ -4,7 +4,7 @@ import { useState, useCallback, useEffect, useRef } from "react";
 import { Tour, getTours, createTour, importTour } from "@/lib/tours";
 import { useAuth } from "@/lib/auth";
 import { TourCard } from "@/components/tour-card";
-import { AuthModal } from "@/components/auth-modal";
+import { LeadsDrawer } from "@/components/leads-drawer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -27,7 +27,8 @@ import {
   BarChart3,
   ShieldCheck,
   Zap,
-  ArrowRight
+  ArrowRight,
+  Download
 } from "lucide-react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
@@ -37,6 +38,7 @@ export default function DashboardPage() {
   const { user, logout } = useAuth();
   const [tours, setTours] = useState<Tour[]>([]);
   const [open, setOpen] = useState(false);
+  const [leadsOpen, setLeadsOpen] = useState(false);
   const [filterType, setFilterType] = useState<"all" | "guided" | "sandbox">("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [name, setName] = useState("");
@@ -124,6 +126,16 @@ export default function DashboardPage() {
                 e.target.value = "";
               }}
             />
+
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setLeadsOpen(true)}
+              className="h-9 px-3.5 text-xs font-semibold border-emerald-200 text-emerald-800 bg-emerald-50/60 hover:bg-emerald-100/80"
+            >
+              <Users className="size-3.5 mr-1.5 text-emerald-600" />
+              Prospect Leads ({totalLeads})
+            </Button>
 
             <Button
               variant="outline"
@@ -228,7 +240,7 @@ export default function DashboardPage() {
 
       {/* Workspace Content */}
       <main className="max-w-7xl mx-auto px-6 py-8 flex-1 w-full space-y-8">
-        {/* KPI Stats Bar */}
+        {/* KPI Stats Bar (Clicking Leads opens LeadsDrawer) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-white border border-zinc-200 p-4 rounded-2xl flex items-center justify-between shadow-xs">
             <div>
@@ -250,15 +262,20 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="bg-white border border-zinc-200 p-4 rounded-2xl flex items-center justify-between shadow-xs">
+          <button
+            onClick={() => setLeadsOpen(true)}
+            className="bg-white hover:bg-emerald-50/50 border border-zinc-200 hover:border-emerald-300 p-4 rounded-2xl flex items-center justify-between shadow-xs text-left transition-all group cursor-pointer"
+          >
             <div>
-              <p className="text-xs text-zinc-500 font-semibold">Leads & Prospects</p>
-              <p className="text-2xl font-black text-zinc-900 mt-1">{totalLeads}</p>
+              <p className="text-xs text-zinc-500 font-semibold group-hover:text-emerald-700">Leads & Prospects</p>
+              <p className="text-2xl font-black text-zinc-900 mt-1 group-hover:text-emerald-600 flex items-center gap-1.5">
+                {totalLeads} <span className="text-[10px] font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">Export CSV ➔</span>
+              </p>
             </div>
-            <div className="size-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <div className="size-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-110 transition-transform">
               <Users className="size-5" />
             </div>
-          </div>
+          </button>
 
           <div className="bg-white border border-zinc-200 p-4 rounded-2xl flex items-center justify-between shadow-xs">
             <div>
@@ -335,6 +352,9 @@ export default function DashboardPage() {
           </div>
         )}
       </main>
+
+      {/* Leads Drawer */}
+      <LeadsDrawer open={leadsOpen} onOpenChange={setLeadsOpen} tours={tours} />
     </div>
   );
 }
