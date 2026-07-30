@@ -101,15 +101,15 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Hero Section */}
+      {/* Hero Section with Bud App Editorial Serif Font */}
       <section className="pt-12 pb-16 px-6 max-w-7xl mx-auto text-center space-y-6">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#f3ede2] border border-[#e6e0d2] text-[#9a4811] text-xs font-bold shadow-xs">
           <Sparkles className="size-3.5 text-[#e06d2d] animate-pulse" />
-          <span>The Next-Gen Interactive Product Demo Platform • Bud Aesthetics</span>
+          <span>Next-Gen Product Demo Platform • Instrument Serif Typography</span>
         </div>
 
-        <h1 className="text-4xl sm:text-6xl font-black text-zinc-900 tracking-tight leading-[1.1] max-w-4xl mx-auto">
-          Create Pixel-Perfect <span className="bg-gradient-to-r from-[#e06d2d] to-[#b85215] bg-clip-text text-transparent">Product Demos & Sandboxes</span> in Seconds
+        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif text-zinc-900 tracking-tight leading-[1.05] max-w-4xl mx-auto">
+          Create Pixel-Perfect <span className="italic bg-gradient-to-r from-[#e06d2d] to-[#b85215] bg-clip-text text-transparent">Product Demos & Sandboxes</span> in Seconds
         </h1>
 
         <p className="text-base sm:text-lg text-zinc-600 max-w-2xl mx-auto font-medium leading-relaxed">
@@ -145,7 +145,7 @@ export default function HomePage() {
       <section id="features" className="py-20 bg-white border-t border-[#e6e0d2]">
         <div className="max-w-7xl mx-auto px-6 space-y-12">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <h2 className="text-3xl font-extrabold text-zinc-900 tracking-tight">
+            <h2 className="text-4xl font-serif text-zinc-900 tracking-tight">
               Everything You Need to Close Deals Faster
             </h2>
             <p className="text-sm text-zinc-600">
@@ -191,7 +191,7 @@ export default function HomePage() {
       <section id="pricing" className="py-20 bg-[#fbf9f5] border-t border-[#e6e0d2]">
         <div className="max-w-7xl mx-auto px-6 space-y-12">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <h2 className="text-3xl font-extrabold text-zinc-900 tracking-tight">
+            <h2 className="text-4xl font-serif text-zinc-900 tracking-tight">
               Simple, Transparent Pricing
             </h2>
             <p className="text-sm text-zinc-600">Start for free and scale as your product demo views grow.</p>
