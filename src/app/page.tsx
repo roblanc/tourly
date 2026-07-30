@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
@@ -46,35 +46,35 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-zinc-900 font-sans flex flex-col selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen bg-[#fbf9f5] text-zinc-900 font-sans flex flex-col selection:bg-orange-500 selection:text-white">
       {/* Top Navbar */}
-      <header className="border-b border-zinc-200 bg-white/90 backdrop-blur-md sticky top-0 z-50">
+      <header className="border-b border-[#e6e0d2] bg-white/90 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           {/* Brand Logo */}
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-2">
-              <div className="size-9 rounded-xl bg-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 text-white font-bold">
+              <div className="size-9 rounded-xl bg-gradient-to-tr from-[#c85a17] to-[#e06d2d] flex items-center justify-center shadow-lg shadow-orange-600/20 text-white font-bold">
                 <Compass className="size-5" />
               </div>
               <span className="font-black text-xl tracking-tight text-zinc-900">
-                tourly<span className="text-emerald-600">.io</span>
+                tourly<span className="text-[#e06d2d]">.io</span>
               </span>
             </Link>
           </div>
 
           {/* Navigation Links */}
           <nav className="hidden md:flex items-center gap-8 text-xs font-bold text-zinc-600">
-            <a href="#features" className="hover:text-emerald-600 transition-colors">Features</a>
-            <a href="#showcase" className="hover:text-emerald-600 transition-colors">Demo Hub</a>
-            <a href="#pricing" className="hover:text-emerald-600 transition-colors">Pricing</a>
-            <a href="#solutions" className="hover:text-emerald-600 transition-colors">Solutions</a>
+            <a href="#features" className="hover:text-[#e06d2d] transition-colors">Features</a>
+            <a href="#showcase" className="hover:text-[#e06d2d] transition-colors">Demo Hub</a>
+            <a href="#pricing" className="hover:text-[#e06d2d] transition-colors">Pricing</a>
+            <a href="#solutions" className="hover:text-[#e06d2d] transition-colors">Solutions</a>
           </nav>
 
           {/* Right Action Buttons */}
           <div className="flex items-center gap-3">
             {user ? (
               <Link href="/dashboard">
-                <Button size="sm" className="h-9 px-4 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20">
+                <Button size="sm" className="h-9 px-4 text-xs font-bold bg-[#e06d2d] hover:bg-[#c85a17] text-white shadow-md shadow-orange-600/20">
                   <LayoutDashboard className="size-4 mr-1.5" /> Workspace Dashboard ➔
                 </Button>
               </Link>
@@ -84,14 +84,14 @@ export default function HomePage() {
                   variant="ghost"
                   size="sm"
                   onClick={openLogin}
-                  className="h-9 px-3.5 text-xs font-bold text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100"
+                  className="h-9 px-3.5 text-xs font-bold text-zinc-700 hover:text-zinc-900 hover:bg-[#f3ede2]"
                 >
-                  <LogIn className="size-3.5 mr-1.5 text-emerald-600" /> Log In
+                  <LogIn className="size-3.5 mr-1.5 text-[#e06d2d]" /> Log In
                 </Button>
                 <Button
                   size="sm"
                   onClick={openSignup}
-                  className="h-9 px-4 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
+                  className="h-9 px-4 text-xs font-bold bg-[#e06d2d] hover:bg-[#c85a17] text-white shadow-md shadow-orange-600/20"
                 >
                   Start Free Trial ➔
                 </Button>
@@ -103,13 +103,13 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <section className="pt-12 pb-16 px-6 max-w-7xl mx-auto text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold shadow-xs">
-          <Sparkles className="size-3.5 text-emerald-600 animate-pulse" />
-          <span>The Next-Gen Interactive Product Demo Platform</span>
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#f3ede2] border border-[#e6e0d2] text-[#9a4811] text-xs font-bold shadow-xs">
+          <Sparkles className="size-3.5 text-[#e06d2d] animate-pulse" />
+          <span>The Next-Gen Interactive Product Demo Platform • Bud Aesthetics</span>
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-black text-zinc-900 tracking-tight leading-[1.1] max-w-4xl mx-auto">
-          Create Pixel-Perfect <span className="bg-gradient-to-r from-emerald-600 to-emerald-800 bg-clip-text text-transparent">Product Demos & Sandboxes</span> in Seconds
+          Create Pixel-Perfect <span className="bg-gradient-to-r from-[#e06d2d] to-[#b85215] bg-clip-text text-transparent">Product Demos & Sandboxes</span> in Seconds
         </h1>
 
         <p className="text-base sm:text-lg text-zinc-600 max-w-2xl mx-auto font-medium leading-relaxed">
@@ -120,7 +120,7 @@ export default function HomePage() {
           <Button
             size="lg"
             onClick={openSignup}
-            className="h-12 px-7 text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl shadow-emerald-600/25"
+            className="h-12 px-7 text-sm font-extrabold bg-[#e06d2d] hover:bg-[#c85a17] text-white shadow-xl shadow-orange-600/25"
           >
             Start Free Account ➔
           </Button>
@@ -128,9 +128,9 @@ export default function HomePage() {
             <Button
               variant="outline"
               size="lg"
-              className="h-12 px-6 text-sm font-bold border-zinc-300 text-zinc-700 hover:bg-zinc-100"
+              className="h-12 px-6 text-sm font-bold border-[#e6e0d2] text-zinc-700 hover:bg-[#f3ede2]"
             >
-              <Play className="size-4 mr-2 text-emerald-600" /> Explore Sample Demos
+              <Play className="size-4 mr-2 text-[#e06d2d]" /> Explore Sample Demos
             </Button>
           </a>
         </div>
@@ -142,7 +142,7 @@ export default function HomePage() {
       </section>
 
       {/* Features Grid */}
-      <section id="features" className="py-20 bg-white border-t border-zinc-200">
+      <section id="features" className="py-20 bg-white border-t border-[#e6e0d2]">
         <div className="max-w-7xl mx-auto px-6 space-y-12">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
             <h2 className="text-3xl font-extrabold text-zinc-900 tracking-tight">
@@ -154,8 +154,8 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-6 rounded-3xl bg-slate-50 border border-zinc-200 space-y-3 hover:border-emerald-500 transition-all">
-              <div className="size-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+            <div className="p-6 rounded-3xl bg-[#fbf9f5] border border-[#e6e0d2] space-y-3 hover:border-[#e06d2d] transition-all">
+              <div className="size-10 rounded-xl bg-orange-100 text-[#c85a17] flex items-center justify-center font-bold">
                 <Wand2 className="size-5" />
               </div>
               <h3 className="font-extrabold text-lg text-zinc-900">Guided Screenshot Tours</h3>
@@ -164,8 +164,8 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-slate-50 border border-zinc-200 space-y-3 hover:border-emerald-500 transition-all">
-              <div className="size-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+            <div className="p-6 rounded-3xl bg-[#fbf9f5] border border-[#e6e0d2] space-y-3 hover:border-[#e06d2d] transition-all">
+              <div className="size-10 rounded-xl bg-orange-100 text-[#c85a17] flex items-center justify-center font-bold">
                 <Box className="size-5" />
               </div>
               <h3 className="font-extrabold text-lg text-zinc-900">Free-Roam Sandboxes</h3>
@@ -174,8 +174,8 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-slate-50 border border-zinc-200 space-y-3 hover:border-emerald-500 transition-all">
-              <div className="size-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+            <div className="p-6 rounded-3xl bg-[#fbf9f5] border border-[#e6e0d2] space-y-3 hover:border-[#e06d2d] transition-all">
+              <div className="size-10 rounded-xl bg-orange-100 text-[#c85a17] flex items-center justify-center font-bold">
                 <Bot className="size-5" />
               </div>
               <h3 className="font-extrabold text-lg text-zinc-900">24/7 AI Demo Agents</h3>
@@ -188,7 +188,7 @@ export default function HomePage() {
       </section>
 
       {/* Pricing Section */}
-      <section id="pricing" className="py-20 bg-slate-50 border-t border-zinc-200">
+      <section id="pricing" className="py-20 bg-[#fbf9f5] border-t border-[#e6e0d2]">
         <div className="max-w-7xl mx-auto px-6 space-y-12">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
             <h2 className="text-3xl font-extrabold text-zinc-900 tracking-tight">
@@ -199,25 +199,25 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {/* Free Plan */}
-            <div className="bg-white border border-zinc-200 rounded-3xl p-8 space-y-6 shadow-sm">
+            <div className="bg-white border border-[#e6e0d2] rounded-3xl p-8 space-y-6 shadow-sm">
               <div className="space-y-1">
                 <h3 className="font-extrabold text-lg text-zinc-900">Free Starter</h3>
                 <p className="text-xs text-zinc-500">Perfect for trying Tourly on personal projects.</p>
               </div>
               <div className="text-4xl font-black text-zinc-900">$0 <span className="text-xs text-zinc-400 font-semibold">/ month</span></div>
-              <Button onClick={openSignup} variant="outline" className="w-full h-10 text-xs font-bold border-zinc-300">
+              <Button onClick={openSignup} variant="outline" className="w-full h-10 text-xs font-bold border-[#e6e0d2]">
                 Get Started Free
               </Button>
               <ul className="space-y-2.5 text-xs text-zinc-600 pt-2">
-                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-emerald-600" /> 3 Interactive Demos</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-emerald-600" /> 1,000 Views / mo</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-emerald-600" /> Guided Tours</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#e06d2d]" /> 3 Interactive Demos</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#e06d2d]" /> 1,000 Views / mo</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#e06d2d]" /> Guided Tours</li>
               </ul>
             </div>
 
             {/* Pro Plan */}
-            <div className="bg-white border-2 border-emerald-500 rounded-3xl p-8 space-y-6 shadow-xl relative scale-105">
-              <span className="absolute -top-3.5 right-6 bg-emerald-600 text-white font-extrabold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">
+            <div className="bg-white border-2 border-[#e06d2d] rounded-3xl p-8 space-y-6 shadow-xl relative scale-105">
+              <span className="absolute -top-3.5 right-6 bg-[#e06d2d] text-white font-extrabold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">
                 Most Popular
               </span>
               <div className="space-y-1">
@@ -225,31 +225,31 @@ export default function HomePage() {
                 <p className="text-xs text-zinc-500">For growing SaaS sales & product teams.</p>
               </div>
               <div className="text-4xl font-black text-zinc-900">$49 <span className="text-xs text-zinc-400 font-semibold">/ month</span></div>
-              <Button onClick={openSignup} className="w-full h-10 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md">
+              <Button onClick={openSignup} className="w-full h-10 text-xs font-bold bg-[#e06d2d] hover:bg-[#c85a17] text-white shadow-md">
                 Start 14-Day Free Trial
               </Button>
               <ul className="space-y-2.5 text-xs text-zinc-600 pt-2">
-                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-emerald-600" /> Unlimited Demos & Sandboxes</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-emerald-600" /> AI Demo Agents & Voiceovers</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-emerald-600" /> Multi-Path Route Hubs</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-emerald-600" /> Custom Branding & Domains</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#e06d2d]" /> Unlimited Demos & Sandboxes</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#e06d2d]" /> AI Demo Agents & Voiceovers</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#e06d2d]" /> Multi-Path Route Hubs</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#e06d2d]" /> Custom Branding & Domains</li>
               </ul>
             </div>
 
             {/* Enterprise Plan */}
-            <div className="bg-white border border-zinc-200 rounded-3xl p-8 space-y-6 shadow-sm">
+            <div className="bg-white border border-[#e6e0d2] rounded-3xl p-8 space-y-6 shadow-sm">
               <div className="space-y-1">
                 <h3 className="font-extrabold text-lg text-zinc-900">Enterprise</h3>
                 <p className="text-xs text-zinc-500">For large security & compliance teams.</p>
               </div>
               <div className="text-4xl font-black text-zinc-900">$199 <span className="text-xs text-zinc-400 font-semibold">/ month</span></div>
-              <Button onClick={openSignup} variant="outline" className="w-full h-10 text-xs font-bold border-zinc-300">
+              <Button onClick={openSignup} variant="outline" className="w-full h-10 text-xs font-bold border-[#e6e0d2]">
                 Contact Sales
               </Button>
               <ul className="space-y-2.5 text-xs text-zinc-600 pt-2">
-                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-emerald-600" /> SSO & SOC2 Security</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-emerald-600" /> Dedicated Account Manager</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-emerald-600" /> Custom CRM Integrations</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#e06d2d]" /> SSO & SOC2 Security</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#e06d2d]" /> Dedicated Account Manager</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#e06d2d]" /> Custom CRM Integrations</li>
               </ul>
             </div>
           </div>
@@ -257,11 +257,11 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-zinc-200 py-10 px-6 text-center text-xs text-zinc-500 space-y-3">
+      <footer className="bg-white border-t border-[#e6e0d2] py-10 px-6 text-center text-xs text-zinc-500 space-y-3">
         <div className="flex items-center justify-center gap-2 font-bold text-zinc-900">
-          <Compass className="size-4 text-emerald-600" /> Tourly Interactive Platform
+          <Compass className="size-4 text-[#e06d2d]" /> Tourly Interactive Platform
         </div>
-        <p>© 2026 Tourly Inc. All rights reserved. Built for modern product teams.</p>
+        <p>© 2026 Tourly Inc. All rights reserved. Inspired by Bud.app & Supademo design systems.</p>
       </footer>
 
       {/* Auth Modal */}

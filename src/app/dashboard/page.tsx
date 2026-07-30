@@ -99,17 +99,17 @@ export default function DashboardPage() {
     totalViews > 0 ? Math.round((totalCompletions / totalViews) * 100) : 0;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-zinc-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#fbf9f5] text-zinc-900 flex flex-col font-sans">
       {/* Top Navigation */}
-      <header className="border-b border-zinc-200 bg-white sticky top-0 z-40 shadow-xs">
+      <header className="border-b border-[#e6e0d2] bg-white sticky top-0 z-40 shadow-xs">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-2">
-              <div className="size-9 rounded-xl bg-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 text-white">
+              <div className="size-9 rounded-xl bg-gradient-to-tr from-[#c85a17] to-[#e06d2d] flex items-center justify-center shadow-lg shadow-orange-600/20 text-white">
                 <Compass className="size-5" />
               </div>
               <span className="font-extrabold text-xl tracking-tight text-zinc-900">
-                Tourly <span className="text-emerald-600 font-bold text-xs">WORKSPACE</span>
+                Tourly <span className="text-[#e06d2d] font-bold text-xs">WORKSPACE</span>
               </span>
             </Link>
           </div>
@@ -131,9 +131,9 @@ export default function DashboardPage() {
               variant="outline"
               size="sm"
               onClick={() => setLeadsOpen(true)}
-              className="h-9 px-3.5 text-xs font-semibold border-emerald-200 text-emerald-800 bg-emerald-50/60 hover:bg-emerald-100/80"
+              className="h-9 px-3.5 text-xs font-semibold border-orange-200 text-orange-950 bg-orange-50/80 hover:bg-orange-100"
             >
-              <Users className="size-3.5 mr-1.5 text-emerald-600" />
+              <Users className="size-3.5 mr-1.5 text-[#e06d2d]" />
               Prospect Leads ({totalLeads})
             </Button>
 
@@ -141,22 +141,22 @@ export default function DashboardPage() {
               variant="outline"
               size="sm"
               onClick={() => fileInputRef.current?.click()}
-              className="h-9 px-3.5 text-xs font-semibold border-zinc-200 text-zinc-700 hover:bg-zinc-100"
+              className="h-9 px-3.5 text-xs font-semibold border-[#e6e0d2] text-zinc-700 hover:bg-[#f3ede2]"
             >
-              <FileUp className="size-3.5 mr-1.5 text-emerald-600" />
+              <FileUp className="size-3.5 mr-1.5 text-[#e06d2d]" />
               Import JSON
             </Button>
 
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger
                 render={
-                  <Button size="sm" className="h-9 px-4 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-600/20">
+                  <Button size="sm" className="h-9 px-4 text-xs font-bold text-white bg-[#e06d2d] hover:bg-[#c85a17] shadow-md shadow-orange-600/20">
                     <Plus className="size-4 mr-1.5" />
                     New Demo Tour
                   </Button>
                 }
               />
-              <DialogContent className="max-w-md bg-white border-zinc-200 rounded-2xl">
+              <DialogContent className="max-w-md bg-white border-[#e6e0d2] rounded-2xl">
                 <DialogHeader>
                   <DialogTitle className="text-lg font-extrabold">Create New Product Experience</DialogTitle>
                 </DialogHeader>
@@ -181,10 +181,10 @@ export default function DashboardPage() {
                     />
                   </div>
 
-                  <div className="p-3 border border-zinc-200 rounded-xl bg-zinc-50 space-y-2">
+                  <div className="p-3 border border-[#e6e0d2] rounded-xl bg-[#fbf9f5] space-y-2">
                     <div className="text-xs font-bold text-zinc-800 flex items-center justify-between">
                       <span>Experience Type</span>
-                      <span className="text-[10px] text-emerald-700 font-bold uppercase">
+                      <span className="text-[10px] text-[#e06d2d] font-bold uppercase">
                         {isSandboxMode ? "Interactive Sandbox" : "Guided Screenshots"}
                       </span>
                     </div>
@@ -193,7 +193,7 @@ export default function DashboardPage() {
                         type="button"
                         onClick={() => setIsSandboxMode(false)}
                         className={`p-2 rounded-lg border text-left font-bold transition-colors ${
-                          !isSandboxMode ? "bg-emerald-600 text-white border-emerald-600" : "bg-white border-zinc-200 text-zinc-700"
+                          !isSandboxMode ? "bg-[#e06d2d] text-white border-[#e06d2d]" : "bg-white border-[#e6e0d2] text-zinc-700"
                         }`}
                       >
                         📸 Guided Tour
@@ -202,7 +202,7 @@ export default function DashboardPage() {
                         type="button"
                         onClick={() => setIsSandboxMode(true)}
                         className={`p-2 rounded-lg border text-left font-bold transition-colors ${
-                          isSandboxMode ? "bg-emerald-600 text-white border-emerald-600" : "bg-white border-zinc-200 text-zinc-700"
+                          isSandboxMode ? "bg-[#e06d2d] text-white border-[#e06d2d]" : "bg-white border-[#e6e0d2] text-zinc-700"
                         }`}
                       >
                         ⚡ Live Sandbox
@@ -210,7 +210,7 @@ export default function DashboardPage() {
                     </div>
                   </div>
 
-                  <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs mt-2" onClick={() => handleCreate(isSandboxMode)}>
+                  <Button className="w-full bg-[#e06d2d] hover:bg-[#c85a17] text-white font-bold text-xs mt-2" onClick={() => handleCreate(isSandboxMode)}>
                     Initialize Tour Editor ➔
                   </Button>
                 </div>
@@ -218,13 +218,13 @@ export default function DashboardPage() {
             </Dialog>
 
             {/* User Profile Badge / Logout */}
-            <div className="flex items-center gap-2 pl-2 border-l border-zinc-200">
-              <div className="size-8 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-xs flex items-center justify-center">
+            <div className="flex items-center gap-2 pl-2 border-l border-[#e6e0d2]">
+              <div className="size-8 rounded-full bg-orange-100 border border-orange-300 text-[#9a4811] font-bold text-xs flex items-center justify-center">
                 {user?.name ? user.name[0] : "A"}
               </div>
               <div className="hidden sm:block text-left">
                 <div className="text-xs font-bold text-zinc-900">{user?.name || "Guest Creator"}</div>
-                <div className="text-[10px] text-emerald-600 font-semibold">{user?.plan || "Pro"} Plan</div>
+                <div className="text-[10px] text-[#e06d2d] font-semibold">{user?.plan || "Pro"} Plan</div>
               </div>
               <button
                 onClick={logout}
@@ -240,61 +240,61 @@ export default function DashboardPage() {
 
       {/* Workspace Content */}
       <main className="max-w-7xl mx-auto px-6 py-8 flex-1 w-full space-y-8">
-        {/* KPI Stats Bar (Clicking Leads opens LeadsDrawer) */}
+        {/* KPI Stats Bar */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white border border-zinc-200 p-4 rounded-2xl flex items-center justify-between shadow-xs">
+          <div className="bg-white border border-[#e6e0d2] p-4 rounded-2xl flex items-center justify-between shadow-xs">
             <div>
               <p className="text-xs text-zinc-500 font-semibold">Total Product Demos</p>
               <p className="text-2xl font-black text-zinc-900 mt-1">{tours.length}</p>
             </div>
-            <div className="size-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <div className="size-10 rounded-xl bg-orange-50 text-[#e06d2d] flex items-center justify-center">
               <Layers className="size-5" />
             </div>
           </div>
 
-          <div className="bg-white border border-zinc-200 p-4 rounded-2xl flex items-center justify-between shadow-xs">
+          <div className="bg-white border border-[#e6e0d2] p-4 rounded-2xl flex items-center justify-between shadow-xs">
             <div>
               <p className="text-xs text-zinc-500 font-semibold">Unique Viewer Views</p>
               <p className="text-2xl font-black text-zinc-900 mt-1">{totalViews}</p>
             </div>
-            <div className="size-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div className="size-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
               <Eye className="size-5" />
             </div>
           </div>
 
           <button
             onClick={() => setLeadsOpen(true)}
-            className="bg-white hover:bg-emerald-50/50 border border-zinc-200 hover:border-emerald-300 p-4 rounded-2xl flex items-center justify-between shadow-xs text-left transition-all group cursor-pointer"
+            className="bg-white hover:bg-orange-50/50 border border-[#e6e0d2] hover:border-orange-300 p-4 rounded-2xl flex items-center justify-between shadow-xs text-left transition-all group cursor-pointer"
           >
             <div>
-              <p className="text-xs text-zinc-500 font-semibold group-hover:text-emerald-700">Leads & Prospects</p>
-              <p className="text-2xl font-black text-zinc-900 mt-1 group-hover:text-emerald-600 flex items-center gap-1.5">
-                {totalLeads} <span className="text-[10px] font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">Export CSV ➔</span>
+              <p className="text-xs text-zinc-500 font-semibold group-hover:text-[#9a4811]">Leads & Prospects</p>
+              <p className="text-2xl font-black text-zinc-900 mt-1 group-hover:text-[#e06d2d] flex items-center gap-1.5">
+                {totalLeads} <span className="text-[10px] font-bold text-[#9a4811] bg-orange-100 px-2 py-0.5 rounded-full">Export CSV ➔</span>
               </p>
             </div>
-            <div className="size-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <div className="size-10 rounded-xl bg-orange-50 text-[#e06d2d] flex items-center justify-center group-hover:scale-110 transition-transform">
               <Users className="size-5" />
             </div>
           </button>
 
-          <div className="bg-white border border-zinc-200 p-4 rounded-2xl flex items-center justify-between shadow-xs">
+          <div className="bg-white border border-[#e6e0d2] p-4 rounded-2xl flex items-center justify-between shadow-xs">
             <div>
               <p className="text-xs text-zinc-500 font-semibold">Completion Rate</p>
-              <p className="text-2xl font-black text-emerald-600 mt-1">{avgCompletionRate}%</p>
+              <p className="text-2xl font-black text-[#e06d2d] mt-1">{avgCompletionRate}%</p>
             </div>
-            <div className="size-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <div className="size-10 rounded-xl bg-orange-50 text-[#e06d2d] flex items-center justify-center">
               <TrendingUp className="size-5" />
             </div>
           </div>
         </div>
 
         {/* Filter Tabs & Search */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-zinc-200 pb-4">
-          <div className="flex items-center gap-2 bg-white border border-zinc-200 p-1 rounded-xl shadow-xs">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-[#e6e0d2] pb-4">
+          <div className="flex items-center gap-2 bg-white border border-[#e6e0d2] p-1 rounded-xl shadow-xs">
             <button
               onClick={() => setFilterType("all")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                filterType === "all" ? "bg-emerald-600 text-white shadow-xs" : "text-zinc-600 hover:text-zinc-900"
+                filterType === "all" ? "bg-[#e06d2d] text-white shadow-xs" : "text-zinc-600 hover:text-zinc-900"
               }`}
             >
               All Demos ({tours.length})
@@ -302,7 +302,7 @@ export default function DashboardPage() {
             <button
               onClick={() => setFilterType("guided")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                filterType === "guided" ? "bg-emerald-600 text-white shadow-xs" : "text-zinc-600 hover:text-zinc-900"
+                filterType === "guided" ? "bg-[#e06d2d] text-white shadow-xs" : "text-zinc-600 hover:text-zinc-900"
               }`}
             >
               Guided Walkthroughs
@@ -310,7 +310,7 @@ export default function DashboardPage() {
             <button
               onClick={() => setFilterType("sandbox")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                filterType === "sandbox" ? "bg-emerald-600 text-white shadow-xs" : "text-zinc-600 hover:text-zinc-900"
+                filterType === "sandbox" ? "bg-[#e06d2d] text-white shadow-xs" : "text-zinc-600 hover:text-zinc-900"
               }`}
             >
               Live Sandboxes
@@ -323,7 +323,7 @@ export default function DashboardPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search demos by title..."
-              className="pl-9 h-8 text-xs bg-white border-zinc-200"
+              className="pl-9 h-8 text-xs bg-white border-[#e6e0d2]"
             />
           </div>
         </div>
@@ -336,8 +336,8 @@ export default function DashboardPage() {
             ))}
           </div>
         ) : (
-          <div className="text-center py-16 bg-white border border-zinc-200 rounded-3xl space-y-4">
-            <div className="size-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+          <div className="text-center py-16 bg-white border border-[#e6e0d2] rounded-3xl space-y-4">
+            <div className="size-12 rounded-full bg-orange-50 text-[#e06d2d] flex items-center justify-center mx-auto">
               <Sparkles className="size-6" />
             </div>
             <div>
@@ -346,7 +346,7 @@ export default function DashboardPage() {
                 Create your first guided walkthrough or live HTML sandbox demo to share with prospects!
               </p>
             </div>
-            <Button onClick={() => setOpen(true)} className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5">
+            <Button onClick={() => setOpen(true)} className="bg-[#e06d2d] hover:bg-[#c85a17] text-white font-bold text-xs px-5">
               <Plus className="size-4 mr-1.5" /> Create First Demo
             </Button>
           </div>
